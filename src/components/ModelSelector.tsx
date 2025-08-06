@@ -14,28 +14,28 @@ import { RNAPredictionService } from '@/services/rnaPrediction';
 
 const availableModels: PredictionModel[] = [
   {
-    id: 'aido-rna',
-    name: 'AIDO.RNA-1.6B',
-    description: 'Large language model for RNA sequence understanding and structure prediction',
-    version: '1.6.0',
-    accuracy: 0.92,
+    id: 'stable-diffusion',
+    name: 'Stable Diffusion RNA',
+    description: 'Generates 3D RNA structure images using Stable Diffusion',
+    version: '2.1.0',
+    accuracy: 0.88,
+    processingTime: 3.0
+  },
+  {
+    id: 'dall-e-style',
+    name: 'DALL-E RNA Generator',
+    description: 'Creates detailed RNA molecular visualizations',
+    version: '1.0.0',
+    accuracy: 0.85,
+    processingTime: 4.0
+  },
+  {
+    id: 'text-to-image',
+    name: 'RNA Structure Visualizer',
+    description: 'Text-to-image model for RNA structure generation',
+    version: '1.5.0',
+    accuracy: 0.82,
     processingTime: 2.5
-  },
-  {
-    id: 'rna-ernie',
-    name: 'RNA-ERNIE',
-    description: 'BERT-based model specifically designed for RNA sequence modeling',
-    version: '1.0.0',
-    accuracy: 0.89,
-    processingTime: 1.8
-  },
-  {
-    id: 'aido-structure',
-    name: 'AIDO.RNA Structure Predictor',
-    description: 'Specialized model for RNA secondary structure prediction',
-    version: '1.0.0',
-    accuracy: 0.87,
-    processingTime: 2.0
   }
 ];
 

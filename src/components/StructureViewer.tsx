@@ -170,7 +170,7 @@ function RNAStructure({ structure }: { structure: Structure }) {
 
 export default function StructureViewer({ simulationResult, isProcessing }: StructureViewerProps) {
   const [showStructure, setShowStructure] = useState(true);
-  const [viewMode, setViewMode] = useState<'atoms' | 'bonds' | 'both'>('both');
+  const [viewMode, setViewMode] = useState<'atoms' | 'bonds' | 'both' | 'image'>('both');
 
   const mockStructure: Structure = generateMockStructure();
 
@@ -229,12 +229,13 @@ export default function StructureViewer({ simulationResult, isProcessing }: Stru
           
           <select
             value={viewMode}
-            onChange={(e) => setViewMode(e.target.value as 'atoms' | 'bonds' | 'both')}
+            onChange={(e) => setViewMode(e.target.value as 'atoms' | 'bonds' | 'both' | 'image')}
             className="px-3 py-1 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
             <option value="both">Atoms & Bonds</option>
             <option value="atoms">Atoms Only</option>
             <option value="bonds">Bonds Only</option>
+            <option value="image">Generated Image</option>
           </select>
         </div>
         
@@ -243,25 +244,39 @@ export default function StructureViewer({ simulationResult, isProcessing }: Stru
         </div>
       </div>
 
-      {/* 3D Viewer */}
+      {/* 3D Viewer or Generated Image */}
       <div className="flex-1 bg-gray-900 rounded-lg overflow-hidden">
         {showStructure && (
-          <Canvas>
-            <PerspectiveCamera makeDefault position={[0, 0, 10]} />
-            <ambientLight intensity={0.4} />
-            <pointLight position={[10, 10, 10]} intensity={1} />
-            <pointLight position={[-10, -10, -10]} intensity={0.5} />
-            
-            <RNAStructure structure={mockStructure} />
-            
-            <OrbitControls
-              enablePan={true}
-              enableZoom={true}
-              enableRotate={true}
-              autoRotate={false}
-              autoRotateSpeed={1}
-            />
-          </Canvas>
+          <>
+            {viewMode === 'image' && simulationResult.structure.structure.imageUrl ? (
+              // Show generated image
+              <div className="w-full h-full flex items-center justify-center">
+                <img 
+                  src={simulationResult.structure.structure.imageUrl} 
+                  alt="Generated RNA Structure"
+                  className="max-w-full max-h-full object-contain"
+                />
+              </div>
+            ) : (
+              // Show 3D viewer
+              <Canvas>
+                <PerspectiveCamera makeDefault position={[0, 0, 10]} />
+                <ambientLight intensity={0.4} />
+                <pointLight position={[10, 10, 10]} intensity={1} />
+                <pointLight position={[-10, -10, -10]} intensity={0.5} />
+                
+                <RNAStructure structure={mockStructure} />
+                
+                <OrbitControls
+                  enablePan={true}
+                  enableZoom={true}
+                  enableRotate={true}
+                  autoRotate={false}
+                  autoRotateSpeed={1}
+                />
+              </Canvas>
+            )}
+          </>
         )}
       </div>
 

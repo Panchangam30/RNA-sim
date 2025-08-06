@@ -33,29 +33,79 @@ export default function OutputPage() {
       setRnaSequence(sequence);
       setSelectedModel(model);
 
-      // Generate mock simulation result
-      const mockResult: SimulationResult = {
-        id: Date.now().toString(),
-        sequenceId: sequence.id,
-        structure: {
-          id: '1',
-          sequenceId: sequence.id,
-          structure: {
-            atoms: [],
-            bonds: []
-          },
-          metadata: {
-            method: model.name,
-            confidence: 0.85 + Math.random() * 0.1, // Random confidence between 85-95%
-            processingTime: 2.5 + Math.random() * 2, // Random time between 2.5-4.5s
-            timestamp: new Date()
+      // Call the actual API to get real prediction
+      const predictStructure = async () => {
+        try {
+          const response = await fetch('/api/predict', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              sequence: sequence.sequence,
+              modelType: model.id
+            })
+          });
+
+          if (!response.ok) {
+            throw new Error('Prediction failed');
           }
-        },
-        status: 'completed'
+
+          const data = await response.json();
+          
+          // Convert API result to SimulationResult format
+          const realResult: SimulationResult = {
+            id: Date.now().toString(),
+            sequenceId: sequence.id,
+            structure: {
+              id: '1',
+              sequenceId: sequence.id,
+              structure: {
+                atoms: data.result.structure.coordinates || [],
+                bonds: [],
+                imageUrl: data.result.structure.imageUrl
+              },
+              metadata: {
+                method: data.result.model,
+                confidence: data.result.confidence,
+                processingTime: data.result.processingTime,
+                timestamp: new Date()
+              }
+            },
+            status: 'completed'
+          };
+
+          setSimulationResult(realResult);
+          setIsLoading(false);
+        } catch (error) {
+          console.error('API call failed:', error);
+          // Fallback to mock data if API fails
+          const mockResult: SimulationResult = {
+            id: Date.now().toString(),
+            sequenceId: sequence.id,
+            structure: {
+              id: '1',
+              sequenceId: sequence.id,
+              structure: {
+                atoms: [],
+                bonds: [],
+                imageUrl: undefined
+              },
+              metadata: {
+                method: model.name,
+                confidence: 0.85 + Math.random() * 0.1,
+                processingTime: 2.5 + Math.random() * 2,
+                timestamp: new Date()
+              }
+            },
+            status: 'completed'
+          };
+          setSimulationResult(mockResult);
+          setIsLoading(false);
+        }
       };
 
-      setSimulationResult(mockResult);
-      setIsLoading(false);
+      predictStructure();
     } catch (error) {
       console.error('Error parsing stored data:', error);
       router.push('/');

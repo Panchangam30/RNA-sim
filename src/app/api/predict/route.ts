@@ -4,6 +4,8 @@ import { RNAPredictionService } from '@/services/rnaPrediction';
 export async function POST(request: NextRequest) {
   try {
     const { sequence, modelType } = await request.json();
+    
+    console.log('API Request:', { sequence, modelType });
 
     if (!sequence) {
       return NextResponse.json(
@@ -24,20 +26,15 @@ export async function POST(request: NextRequest) {
     // Clean the sequence
     const cleanSequence = sequence.toUpperCase().replace(/\s/g, '');
 
-    // Predict secondary structure
+    // Predict secondary structure and generate image
+    console.log('Calling RNAPredictionService with:', { cleanSequence, modelType: modelType || 'stable-diffusion' });
+    
     const prediction = await RNAPredictionService.predictSecondaryStructure(
       cleanSequence,
-      modelType || 'aido-rna'
+      modelType || 'stable-diffusion'
     );
-
-    // Generate 3D coordinates
-    const coordinates = await RNAPredictionService.generate3DStructure(
-      cleanSequence,
-      prediction.structure.secondary
-    );
-
-    // Add coordinates to the result
-    prediction.structure.coordinates = coordinates;
+    
+    console.log('Prediction result:', prediction);
 
     return NextResponse.json({
       success: true,

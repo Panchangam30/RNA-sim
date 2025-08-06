@@ -24,6 +24,7 @@ export interface RNAStructure {
       atom2: number;
       type: string;
     }>;
+    imageUrl?: string; // Generated 3D structure image URL
   };
   metadata: {
     method: string;

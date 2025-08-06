@@ -26,12 +26,12 @@ export default function InputPage() {
     };
     
     const mockModel = {
-      id: '1',
-      name: 'AlphaFold2-RNA',
-      description: 'Advanced deep learning model for RNA structure prediction',
-      version: '2.0.1',
-      accuracy: 0.92,
-      processingTime: 2.5
+      id: 'stable-diffusion',
+      name: 'Stable Diffusion RNA',
+      description: 'Generates 3D RNA structure images using Stable Diffusion',
+      version: '2.1.0',
+      accuracy: 0.88,
+      processingTime: 3.0
     };
     
     // Store data in sessionStorage for the output page
